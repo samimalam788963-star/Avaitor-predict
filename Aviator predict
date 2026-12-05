@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <application
+        android:allowBackup="true"
+        android:label="AI Multiplier Sim"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MaterialComponents.DayNight.DarkActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".FloatingOverlayService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" />
+    </application>
+</manifest><?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Educational AI Probability Simulator"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Demo overlay widget using statistical simulation (Not a real game predictor)."
+        android:textSize="14sp"
+        android:gravity="center"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnStartOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Start Floating Widget" />
+
+    <Button
+        android:id="@+id/btnStopOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Stop Floating Widget"
+        android:layout_marginTop="12dp" />
+</LinearLayout><?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlayRoot"
+    android:layout_width="210dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#E61E1E2E"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="AI Sim (Demo)"
+            android:textColor="#A6ADC8"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnCloseOverlay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="✕"
+            android:textColor="#F38BA8"
+            android:textSize="14sp"
+            android:padding="4dp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvSimulatedValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="1.85x"
+        android:textColor="#A6E3A1"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        android:id="@+id/tvStatsInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Avg: 1.85x | Rounds: 1"
+        android:textColor="#CDD6F4"
+        android:textSize="11sp"
+        android:gravity="center"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnNextSim"
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:text="Simulate Next"
+        android:textSize="12sp"
+        android:padding="0dp" />
+</LinearLayout><?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlayRoot"
+    android:layout_width="210dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#E61E1E2E"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="AI Sim (Demo)"
+            android:textColor="#A6ADC8"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnCloseOverlay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="✕"
+            android:textColor="#F38BA8"
+            android:textSize="14sp"
+            android:padding="4dp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvSimulatedValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="1.85x"
+        android:textColor="#A6E3A1"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        android:id="@+id/tvStatsInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Avg: 1.85x | Rounds: 1"
+        android:textColor="#CDD6F4"
+        android:textSize="11sp"
+        android:gravity="center"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnNextSim"
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:text="Simulate Next"
+        android:textSize="12sp"
+        android:padding="0dp" />
+</LinearLayout>package com.example.floatingsim
+
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
+import android.widget.Button
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val btnStart = findViewById<Button>(R.id.btnStartOverlay)
+        val btnStop = findViewById<Button>(R.id.btnStopOverlay)
+
+        btnStart.setOnClickListener {
+            if (!Settings.canDrawOverlays(this)) {
+                Toast.makeText(this, "Please allow Display over other apps", Toast.LENGTH_LONG).show()
+                val intent = Intent(
+                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:$packageName")
+                )
+                startActivity(intent)
+            } else {
+                startFloatingService()
+            }
+        }
+
+        btnStop.setOnClickListener {
+            stopService(Intent(this, FloatingOverlayService::class.java))
+        }
+    }
+
+    private fun startFloatingService() {
+        val intent = Intent(this, FloatingOverlayService::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            startForegroundService(intent)
+        } else {
+            startService(intent)
+        }package com.example.floatingsim
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.Service
+import android.content.Intent
+import android.graphics.PixelFormat
+import android.os.Build
+import android.os.IBinder
+import android.view.Gravity
+import android.view.LayoutInflater
+import android.view.MotionEvent
+import android.view.View
+import android.view.WindowManager
+import android.widget.Button
+import android.widget.TextView
+import androidx.core.app.NotificationCompat
+import java.util.Locale
+import kotlin.math.max
+import kotlin.random.Random
+
+class FloatingOverlayService : Service() {
+
+    private lateinit var windowManager: WindowManager
+    private lateinit var overlayView: View
+    private val history = mutableListOf<Double>()
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        startForegroundNotification()
+
+        windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
+        overlayView = LayoutInflater.from(this).inflate(R.layout.overlay_widget, null)
+
+        val layoutFlag = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+        } else {
+            @Suppress("DEPRECATION")
+            WindowManager.LayoutParams.TYPE_PHONE
+        }
+
+        val params = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            layoutFlag,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+            PixelFormat.TRANSLUCENT
+        ).apply {
+            gravity = Gravity.TOP or Gravity.START
+            x = 80
+            y = 200
+        }
+
+        setupDragListener(params)
+        setupSimulationUI()
+
+        windowManager.addView(overlayView, params)
+    }
+
+    private fun setupSimulationUI() {
+        val tvVal = overlayView.findViewById<TextView>(R.id.tvSimulatedValue)
+        val tvStats = overlayView.findViewById<TextView>(R.id.tvStatsInfo)
+        val btnNext = overlayView.findViewById<Button>(R.id.btnNextSim)
+        val btnClose = overlayView.findViewById<TextView>(R.id.btnCloseOverlay)
+
+        fun updateSim() {
+            val nextVal = generateSimulatedMultiplier()
+            history.add(nextVal)
+            val avg = history.average()
+            tvVal.text = String.format(Locale.US, "%.2fx", nextVal)
+            tvStats.text = String.format(Locale.US, "Avg: %.2fx | Rounds: %d", avg, history.size)
+        }
+
+        updateSim()
+        btnNext.setOnClickListener { updateSim() }
+        btnClose.setOnClickListener { stopSelf() }
+    }
+
+    /**
+     * Educational heavy-tailed probability model (Monte Carlo simulation).
+     * Demonstrates independent random sampling; does not predict real games.
+     */
+    private fun generateSimulatedMultiplier(houseEdge: Double = 0.03): Double {
+        val u = max(Random.nextDouble(), 1e-9)
+        val raw = (1.0 - houseEdge) / u
+        return max(1.00, raw)
+    }
+
+    private fun setupDragListener(params: WindowManager.LayoutParams) {
+        var initialX = 0
+        var initialY = 0
+        var initialTouchX = 0f
+        var initialTouchY = 0f
+
+        overlayView.setOnTouchListener { _, event ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    initialX = params.x
+                    initialY = params.y
+                    initialTouchX = event.rawX
+                    initialTouchY = event.rawY
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    params.x = initialX + (event.rawX - initialTouchX).toInt()
+                    params.y = initialY + (event.rawY - initialTouchY).toInt()
+                    windowManager.updateViewLayout(overlayView, params)
+                    true
+                }
+                else -> false
+            }
+        }
+    }
+
+    private fun startForegroundNotification() {
+        val channelId = "floating_sim_channel"
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                channelId,
+                "Floating Simulator Service",
+                NotificationManager.IMPORTANCE_LOW
+            )
+            val manager = getSystemService(NotificationManager::class.java)
+            manager.createNotificationChannel(channel)
+        }
+
+        val notification: Notification = NotificationCompat.Builder(this, channelId)
+            .setContentTitle("AI Probability Simulator")
+            .setContentText("Educational floating widget is active")
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .build()
+
+        startForeground(101, notification)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (::overlayView.isInitialized) {
+            windowManager.removeView(overlayView)
+        }
+    }
+}
+    }
+}
